@@ -1,0 +1,491 @@
+/* ============================================================
+   MFE Directorio — Design System
+   Fonts: Oswald (headings) + JetBrains Mono (body)
+   Tokens:
+     bg-page:    #1A1A1A
+     bg-card:    #212121
+     bg-input:   #2D2D2D
+     accent:     #FF6B35
+     success:    #00D4AA
+     text:       #FFFFFF
+     text-muted: #777777
+     radius:     16px
+   ============================================================ */
+
+/* ---- Root ----------------------------------------------------------------- */
+
+.dir-root {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  color: #ffffff;
+  background: transparent;
+  min-height: 100%;
+}
+
+/* ---- Header --------------------------------------------------------------- */
+
+.dir-header {
+  margin-bottom: 1.5rem;
+}
+
+.dir-header__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.dir-header__title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+
+/* ---- PoC Badge ------------------------------------------------------------ */
+
+.dir-poc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.375rem 0.875rem;
+  background: rgba(97, 218, 251, 0.1);
+  border: 1px solid rgba(97, 218, 251, 0.3);
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #61dafb;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.dir-poc-badge svg {
+  flex-shrink: 0;
+}
+
+/* ---- Search Bar ----------------------------------------------------------- */
+
+.dir-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.dir-search__icon {
+  position: absolute;
+  left: 14px;
+  color: #777777;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.dir-search__input {
+  width: 100%;
+  padding: 0.625rem 2.5rem 0.625rem 2.5rem;
+  background: #2D2D2D;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.dir-search__input::placeholder {
+  color: #777777;
+}
+
+.dir-search__input:focus {
+  border-color: rgba(255, 107, 53, 0.5);
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+}
+
+/* Remove default webkit search cancel button */
+.dir-search__input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.dir-search__clear {
+  position: absolute;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.07);
+  border: none;
+  border-radius: 50%;
+  color: #777777;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.dir-search__clear:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+/* ---- Calle Panel ---------------------------------------------------------- */
+
+.dir-calle {
+  background: #212121;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.dir-calle--selected {
+  border-color: rgba(255, 107, 53, 0.35);
+}
+
+.dir-calle__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  background: none;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+  gap: 0.75rem;
+}
+
+.dir-calle__trigger:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.dir-calle__title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.dir-calle__icon {
+  color: #FF6B35;
+  flex-shrink: 0;
+}
+
+.dir-calle__name {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dir-calle__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.dir-calle__count {
+  font-size: 0.75rem;
+  color: #777777;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.dir-calle__chevron {
+  color: #777777;
+  transition: transform 0.25s ease;
+}
+
+.dir-calle__chevron--open {
+  transform: rotate(180deg);
+}
+
+.dir-calle__desc {
+  padding: 0 1.25rem 1rem;
+  font-size: 0.8rem;
+  color: #777777;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.dir-calle__casas {
+  padding: 0 1rem 1rem;
+}
+
+.dir-calle__loading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dir-calle__casas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.75rem;
+}
+
+.dir-calle__empty {
+  padding: 1rem;
+  text-align: center;
+  color: #777777;
+  font-size: 0.8rem;
+}
+
+/* ---- Casa Card ------------------------------------------------------------ */
+
+.dir-casa {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 1rem;
+  transition: border-color 0.2s;
+}
+
+.dir-casa--al-dia {
+  border-left: 3px solid #00D4AA;
+}
+
+.dir-casa--pendiente {
+  border-left: 3px solid rgba(255, 107, 53, 0.6);
+}
+
+.dir-casa__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.dir-casa__number-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dir-casa__number {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.03em;
+}
+
+.dir-casa__badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.dir-casa__badge--ok {
+  background: rgba(0, 212, 170, 0.12);
+  color: #00D4AA;
+}
+
+.dir-casa__badge--pending {
+  background: rgba(255, 107, 53, 0.12);
+  color: #FF6B35;
+}
+
+.dir-casa__count {
+  font-size: 0.7rem;
+  color: #777777;
+}
+
+/* ---- Residente Row -------------------------------------------------------- */
+
+.dir-casa__residents {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dir-residente {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0.625rem;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+}
+
+.dir-residente__avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 107, 53, 0.18);
+  color: #FF6B35;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.dir-residente__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.dir-residente__name {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dir-residente__email {
+  font-size: 0.7rem;
+  color: #777777;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dir-residente__role {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #00D4AA;
+  flex-shrink: 0;
+}
+
+/* ---- Skeleton ------------------------------------------------------------- */
+
+@keyframes dir-shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.dir-skeleton {
+  background: #212121;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.dir-skeleton__title,
+.dir-skeleton__line {
+  height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #2D2D2D 25%, #383838 50%, #2D2D2D 75%);
+  background-size: 400px 100%;
+  animation: dir-shimmer 1.4s ease-in-out infinite;
+}
+
+.dir-skeleton__title {
+  width: 55%;
+  margin-bottom: 0.75rem;
+}
+
+.dir-skeleton__line {
+  width: 85%;
+  margin-bottom: 0.5rem;
+}
+
+.dir-skeleton__line--short {
+  width: 45%;
+  margin-bottom: 0;
+}
+
+/* ---- Error state ---------------------------------------------------------- */
+
+.dir-error {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 12px;
+  color: #f87171;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.dir-error svg {
+  flex-shrink: 0;
+}
+
+.dir-error__retry {
+  margin-left: auto;
+  padding: 0.375rem 0.875rem;
+  background: none;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  border-radius: 8px;
+  color: #f87171;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.dir-error__retry:hover {
+  background: rgba(239, 68, 68, 0.12);
+}
+
+/* ---- Loading (calles) ----------------------------------------------------- */
+
+.dir-loading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ---- Empty state ---------------------------------------------------------- */
+
+.dir-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 4rem 1rem;
+  text-align: center;
+  color: #777777;
+}
+
+.dir-empty svg {
+  opacity: 0.3;
+  margin-bottom: 0.5rem;
+}
+
+.dir-empty__title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #555555;
+}
+
+.dir-empty__subtitle {
+  font-size: 0.8rem;
+  color: #555555;
+}
